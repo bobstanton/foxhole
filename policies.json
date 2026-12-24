@@ -15,6 +15,7 @@
     "DisableTelemetry": true,
     "DisableFeedbackCommands": true,
     "DisableFirefoxStudies": true,
+    "DisableRemoteImprovements": true,
     "DisableFirefoxAccounts": true,
     "DisablePocket": true,
     "SkipTermsOfUse": true,
@@ -73,6 +74,10 @@
       "Stories": false,
       "SponsoredStories": false,
       "Snippets": false,
+      "Weather": false,
+      "Widgets": {
+        "Enabled": false
+      },
       "Locked": true
     },
     "UserMessaging": {
@@ -85,7 +90,6 @@
       "FirefoxLabs": false,
       "Locked": true
     },
-    "DisableFormHistory": true,
     "NetworkPrediction": false,
     "PopupBlocking": {
       "Default": true,
@@ -148,7 +152,9 @@
         "eBay",
         "Twitter",
         "Perplexity",
-        "Wikipedia (en)"
+        "Wikipedia (en)",
+        "Reddit",
+        "YouTube"
       ],
       "Add": [
         {
@@ -162,7 +168,7 @@
         }
       ],
       "Default": "Kagi",
-      "PreventInstalls": false
+      "PreventInstalls": true
     },
     "SearchBar": "unified",
     "Preferences": {
@@ -175,6 +181,10 @@
         "Status": "locked"
       },
       "browser.preonboarding.enabled": {
+        "Value": false,
+        "Status": "locked"
+      },
+      "browser.newtabpage.activity-stream.widgets.enabled": {
         "Value": false,
         "Status": "locked"
       },
@@ -348,7 +358,7 @@
         "Status": "locked"
       },
       "browser.search.hiddenOneOffs": {
-        "Value": "Amazon.com,eBay,Google,Bing,DuckDuckGo,Wikipedia (en)",
+        "Value": "Amazon.com,eBay,Google,Bing,DuckDuckGo,Wikipedia (en),Reddit,YouTube",
         "Status": "locked"
       },
       "browser.urlbar.suggest.engines": {

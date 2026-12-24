@@ -20,6 +20,7 @@ Privacy-hardened Firefox profiles built on [Arkenfox](https://github.com/arkenfo
 - WebRTC hardened (local IP leak prevention, video calls still work)
 - Protocol handler restrictions
 - Downloads use default directory (no prompt)
+- Ctrl/Cmd + mouse wheel zoom disabled
 
 ### Relaxed (`user-overrides-relaxed.js`)
 
@@ -37,8 +38,9 @@ Privacy-hardened Firefox profiles built on [Arkenfox](https://github.com/arkenfo
 - Relaxed referrer policy for payment redirects
 - Third-party cookies allowed for trackers (needed for OAuth/SSO)
 - WebRTC/video fully enabled (for video verification)
-- Form autofill enabled
+- Form history enabled
 - Window manipulation allowed (for 2FA popups)
+- Ctrl/Cmd + mouse wheel zoom disabled
 
 ### Ephemeral (`user-overrides-ephemeral.js`)
 
@@ -123,18 +125,20 @@ Based on Default profile, with these changes:
 ### Search Engines
 
 - Default: Kagi
-- Removed: Google, Bing, Amazon, DuckDuckGo, eBay, Twitter, Perplexity, Wikipedia
+- Removed: Google, Bing, Amazon, DuckDuckGo, eBay, Twitter, Perplexity, Wikipedia, Reddit, YouTube
+- Websites cannot add search engines (`PreventInstalls`)
 
 ### Disabled Features
 
 - Telemetry
 - Firefox Studies
+- Remote improvements (server-pushed feature/pref rollouts between updates)
 - Firefox Accounts/Sync
 - Pocket
 - Password manager
 - Default browser check
 - First run / post-update pages
-- New tab sponsored content
+- New tab sponsored content, weather and widgets
 - Extension/feature recommendations
 - Captive portal detection
 - All AI features (chatbot, Smart Window, Link Preview key points, smart tab

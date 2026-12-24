@@ -324,3 +324,10 @@ user_pref("app.normandy.api_url", "");
 // Captive portal detection (makes requests to Mozilla)
 user_pref("network.captive-portal-service.enabled", false);
 user_pref("captivedetect.canonicalURL", "");
+
+/*** MOUSE WHEEL: DISABLE CTRL/CMD+WHEEL ZOOM ***/
+// 1 = scroll instead of zoom (3). Not settable via policies.json (mousewheel.* is
+// not in the Preferences policy allowlist), so it lives here for every profile.
+// Keyboard zoom (Ctrl/Cmd +/-/0) still works.
+user_pref("mousewheel.with_control.action", 1);
+user_pref("mousewheel.with_meta.action", 1);

@@ -349,6 +349,9 @@ user_pref("browser.download.manager.retention", 0);
 
 // Disable Mozilla password store
 user_pref("signon.rememberSignons", false);
+// Form/search history off (set per profile, not via the DisableFormHistory
+// policy, which locks it for every profile and would override Relaxed)
+user_pref("browser.formfill.enable", false);
 user_pref("browser.formfill.expire_days", 0);
 // Disable credit card and address autofill
 user_pref("extensions.formautofill.creditCards.enabled", false);
@@ -421,3 +424,10 @@ user_pref("app.normandy.api_url", "");
 // Captive portal detection (makes requests to Mozilla)
 user_pref("network.captive-portal-service.enabled", false);
 user_pref("captivedetect.canonicalURL", "");
+
+/*** MOUSE WHEEL: DISABLE CTRL/CMD+WHEEL ZOOM ***/
+// 1 = scroll instead of zoom (3). Not settable via policies.json (mousewheel.* is
+// not in the Preferences policy allowlist), so it lives here for every profile.
+// Keyboard zoom (Ctrl/Cmd +/-/0) still works.
+user_pref("mousewheel.with_control.action", 1);
+user_pref("mousewheel.with_meta.action", 1);
