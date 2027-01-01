@@ -184,6 +184,10 @@
         "Value": false,
         "Status": "locked"
       },
+      "browser.disableResetPrompt": {
+        "Value": true,
+        "Status": "locked"
+      },
       "browser.newtabpage.activity-stream.widgets.enabled": {
         "Value": false,
         "Status": "locked"
@@ -205,15 +209,11 @@
         "Status": "locked"
       },
 
-      "browser.promo.focus.enabled": {
-        "Value": false,
-        "Status": "locked"
-      },
       "browser.promo.pin.enabled": {
         "Value": false,
         "Status": "locked"
       },
-      "browser.promo.cookiebanners.enabled": {
+      "browser.promo.relay.enabled": {
         "Value": false,
         "Status": "locked"
       },
@@ -222,10 +222,6 @@
         "Status": "locked"
       },
 
-      "browser.contentblocking.report.vpn.enabled": {
-        "Value": false,
-        "Status": "locked"
-      },
       "browser.contentblocking.report.hide_vpn_banner": {
         "Value": true,
         "Status": "locked"
@@ -256,10 +252,6 @@
         "Status": "locked"
       },
       "identity.fxaccounts.toolbar.pxiToolbarEnabled.vpnEnabled": {
-        "Value": false,
-        "Status": "locked"
-      },
-      "identity.fxaccounts.toolbar.defaultShowRelay": {
         "Value": false,
         "Status": "locked"
       },
@@ -362,10 +354,6 @@
         "Status": "locked"
       },
       "browser.urlbar.suggest.engines": {
-        "Value": false,
-        "Status": "locked"
-      },
-      "browser.urlbar.oneOffSearches": {
         "Value": false,
         "Status": "locked"
       },

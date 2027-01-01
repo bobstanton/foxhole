@@ -34,11 +34,27 @@ user_pref("browser.safebrowsing.provider.google4.reportPhishMistakeURL", "");
 user_pref("browser.safebrowsing.provider.google4.reportMalwareMistakeURL", "");
 user_pref("browser.safebrowsing.provider.google4.dataSharing.enabled", false);
 user_pref("browser.safebrowsing.provider.google4.dataSharingURL", "");
-user_pref("browser.safebrowsing.passwords.enabled", false);
+// Safe Browsing v5 [on by default FF147+]
+user_pref("browser.safebrowsing.provider.google5.enabled", false);
+user_pref("browser.safebrowsing.provider.google5.updateURL", "");
+user_pref("browser.safebrowsing.provider.google5.gethashURL", "");
+user_pref("browser.safebrowsing.realTime.enabled", false);
+user_pref("browser.safebrowsing.globalCache.enabled", false);
 
 // Widevine DRM (Google) - Uncomment to disable if you don't need Netflix/Spotify/Disney+
 // user_pref("media.gmp-widevinecdm.enabled", false);
 // user_pref("media.eme.enabled", false);
+
+// Background connections that can identify this browser
+// Push: permanent connection to Mozilla with a unique ID. Only useful for web
+// notifications, which are disabled here. (Relaxed keeps it for bank alerts)
+user_pref("dom.push.connection.enabled", false);
+// Region: looks up your country from your IP address
+user_pref("browser.region.update.enabled", false);
+user_pref("browser.region.network.url", "");
+// Widevine: extra update check with Google. DRM still works; Mozilla's update
+// service provides the same component
+user_pref("media.gmp-widevinecdm.allow-chromium-update", false); // [FF152+]
 
 // Uses the download directory; arkenfox prompts every time
 user_pref("browser.download.useDownloadDir", true);
@@ -50,7 +66,6 @@ user_pref("browser.download.manager.addToRecentDocs", false);
 // Disable Geolocation
 user_pref("geo.enabled", false);
 user_pref("geo.provider.network.url", "");
-user_pref("geo.provider.use_gpsd", false);
 user_pref("geo.provider.use_geoclue", false);
 
 // Global Privacy Control - sends GPC header to websites
@@ -153,14 +168,7 @@ user_pref("devtools.selfxss.count", 100);
 
 // Enable new Firefox Profiles UI
 user_pref("browser.profiles.enabled", true);
-// Disable passkeys (use external authenticator like 1Password instead)
-user_pref("security.webauthn.enable_softtoken", false);
-user_pref("security.webauthn.enable_android_fido2", false);
 
-// Firefox View (tab management sidebar)
-user_pref("browser.tabs.firefox-view", false);
-user_pref("browser.tabs.firefox-view-newIcon", false);
-user_pref("browser.tabs.firefox-view-next", false);
 // Built-in translation
 user_pref("browser.translations.enable", false);
 user_pref("browser.translations.automaticallyPopup", false);
@@ -174,6 +182,8 @@ user_pref("browser.ai.control.pdfjsAltText", "blocked");
 user_pref("browser.ai.control.smartTabGroups", "blocked");
 user_pref("browser.ai.control.linkPreviewKeyPoints", "blocked");
 user_pref("browser.ai.control.smartWindow", "blocked");
+user_pref("browser.ai.control.speechRecognition", "blocked"); // [FF157+]
+user_pref("browser.ai.control.generatedWidgets", "blocked"); // [FF162+]
 // AI Chatbot integration [FF130+]
 user_pref("browser.ml.chat.enabled", false);
 user_pref("browser.ml.chat.sidebar", false);
@@ -184,7 +194,6 @@ user_pref("browser.ml.chat.shortcuts.custom", false);
 user_pref("browser.ml.chat.shortcuts.smartwindow", false);
 user_pref("browser.ml.chat.provider", "");
 user_pref("browser.ml.chat.providers", "");
-user_pref("browser.ml.chat.providers.selection.default", "");
 user_pref("browser.ml.enable", false);
 // Link Preview key points (local ML summarization) [FF137+]
 user_pref("browser.ml.linkPreview.enabled", false);
@@ -193,7 +202,6 @@ user_pref("browser.ml.linkPreview.optin", false);
 user_pref("browser.ml.pageAssist.enabled", false);
 // Smart Window (AI browsing assistant) [FF153+]
 user_pref("browser.smartwindow.enabled", false);
-user_pref("browser.smartwindow.worldcup.enabled", false);
 // Smart Tab Groups (ML topic/grouping suggestions)
 user_pref("browser.tabs.groups.smart.enabled", false);
 user_pref("browser.tabs.groups.smart.userEnabled", false);
@@ -210,7 +218,6 @@ user_pref("identity.fxaccounts.enabled", false);
 user_pref("browser.uitour.enabled", false);
 // VPN promos
 user_pref("browser.vpn_promo.enabled", false);
-user_pref("browser.contentblocking.report.vpn.enabled", false);
 user_pref("browser.contentblocking.report.hide_vpn_banner", true);
 // Built-in Mozilla VPN / IP Protection [FF150+]
 user_pref("browser.ipProtection.enabled", false);
@@ -220,9 +227,8 @@ user_pref("browser.contentblocking.report.monitor.enabled", false);
 // Lockwise (password manager promo)
 user_pref("browser.contentblocking.report.lockwise.enabled", false);
 // Firefox Focus / mobile app promos
-user_pref("browser.promo.focus.enabled", false);
 user_pref("browser.promo.pin.enabled", false);
-user_pref("browser.promo.cookiebanners.enabled", false);
+user_pref("browser.promo.relay.enabled", false); // [FF156+]
 user_pref("browser.contentblocking.report.show_mobile_app", false);
 // Monitor / Relay / VPN upsells in the account (PXI) toolbar menu
 user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false);
@@ -239,7 +245,6 @@ user_pref("browser.newtabpage.activity-stream.mobileDownloadModal.variant-a", fa
 user_pref("browser.newtabpage.activity-stream.mobileDownloadModal.variant-b", false);
 user_pref("browser.newtabpage.activity-stream.mobileDownloadModal.variant-c", false);
 // Firefox Relay (email masking)
-user_pref("identity.fxaccounts.toolbar.defaultShowRelay", false);
 user_pref("signon.firefoxRelay.feature", "disabled");
 // Sponsored content on New Tab
 user_pref("browser.newtabpage.activity-stream.showSponsored", false);
@@ -249,7 +254,8 @@ user_pref("browser.topsites.contile.enabled", false);
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
 // Firefox Suggest (sponsored suggestions in URL bar)
 user_pref("browser.urlbar.quicksuggest.enabled", false);
-user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
+user_pref("browser.urlbar.quicksuggest.online.enabled", false); // [FF144+] sends keystrokes to Mozilla
+user_pref("browser.urlbar.suggest.quicksuggest.all", false); // [FF146+] replaces .nonsponsored
 user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
 // URL bar feature suggestions
 user_pref("browser.urlbar.addons.featureGate", false);
@@ -262,21 +268,24 @@ user_pref("browser.urlbar.yelp.featureGate", false);
 user_pref("browser.urlbar.trending.featureGate", false);
 user_pref("browser.urlbar.clipboard.featureGate", false);
 user_pref("browser.urlbar.recentsearches.featureGate", false);
+user_pref("browser.urlbar.flightStatus.featureGate", false); // [FF146+]
+user_pref("browser.urlbar.sports.featureGate", false); // [FF146+]
+user_pref("browser.urlbar.temporal.featureGate", false); // [FF160+]
 // Extension/feature recommendations (CFR - Contextual Feature Recommender)
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
 user_pref("extensions.getAddons.showPane", false);
-// What's New panel
-user_pref("browser.messaging-system.whatsNewPanel.enabled", false);
 // Onboarding/Welcome screens
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("browser.preonboarding.enabled", false);
+// "You haven't used Firefox in a while" refresh offer, shown after 60 days unused
+user_pref("browser.disableResetPrompt", true);
 user_pref("termsofuse.bypassNotification", true);
-// Default browser nagging
-user_pref("browser.defaultbrowser.notificationbar", false);
 // New Tab weather widget (Accuweather)
 user_pref("browser.newtabpage.activity-stream.showWeather", false);
 user_pref("browser.newtabpage.activity-stream.system.showWeather", false);
+// New Tab widgets [FF147+, on by default FF151+]
+user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
 // Personalized extension recommendations
 user_pref("browser.discovery.enabled", false);
 
@@ -302,9 +311,7 @@ user_pref("privacy.fingerprintingProtection.pbmode", true);
 // JSDateTimeUTC: spoof timezone to UTC (medium breakage - some sites show wrong times)
 user_pref("privacy.fingerprintingProtection.overrides", "+CanvasRandomization,+NavigatorHWConcurrency,+FrameRate,+JSDateTimeUTC");
 
-// Pocket
-user_pref("browser.pocket.enabled", false);
-user_pref("extensions.pocket.enabled", false);
+// Recommended stories on New Tab (formerly Pocket)
 user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
 
 // Automatic requests / prefetching
@@ -314,7 +321,6 @@ user_pref("network.prefetch-next", false);
 user_pref("browser.search.update", false);
 
 // HTTP / Referer
-user_pref("network.negotiate-auth.allow-insecure-ntlm-v1", false);
 // Trim cross-origin referers to origin only (scheme+host+port) - low breakage
 user_pref("network.http.referer.XOriginTrimmingPolicy", 2);
 
@@ -339,13 +345,10 @@ user_pref("privacy.sanitize.sanitizeOnShutdown", false);
 // FF128+ v2 prefs (override arkenfox defaults)
 user_pref("privacy.clearOnShutdown_v2.cache", false);
 user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
-user_pref("privacy.clearOnShutdown_v2.historyFormDataAndDownloads", false);
 user_pref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", false);
 
-// Keep history enabled - disabling breaks back/forward buttons
+// Keep browsing history (Ephemeral turns this off)
 user_pref("places.history.enabled", true);
-// Clear download history (0 = remove on exit, 1 = remove on download, 2 = keep)
-user_pref("browser.download.manager.retention", 0);
 
 // Disable Mozilla password store
 user_pref("signon.rememberSignons", false);
@@ -370,7 +373,6 @@ user_pref("browser.bookmarks.max_backups", 2);
 user_pref("browser.download.folderList", 2);
 // Homepage and new tab
 user_pref("browser.startup.homepage", "about:blank");
-user_pref("browser.newtabpage.activity-stream.enabled", false);
 // Clear distribution pinned sites (e.g. Fedora start page)
 user_pref("browser.newtabpage.pinned", "[]");
 user_pref("browser.shell.checkDefaultBrowser", false);
@@ -392,7 +394,6 @@ user_pref("security.mixed_content.block_active_content", true);
 user_pref("security.mixed_content.block_display_content", true);
 // Upgrade mixed display content to HTTPS
 user_pref("security.mixed_content.upgrade_display_content", true);
-user_pref("security.mixed_content.upgrade_display_content.image", true);
 
 // Disable tracking pings: https://developer.mozilla.org/en-US/docs/Web/API/HTMLAnchorElement/ping
 user_pref("browser.send_pings", false);
@@ -408,18 +409,20 @@ user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.archive.enabled", false);
 user_pref("toolkit.telemetry.newProfilePing.enabled", false);
-user_pref("toolkit.telemetry.updatePing.enabled", false);
 user_pref("toolkit.telemetry.bhrPing.enabled", false);
 user_pref("toolkit.telemetry.firstShutdownPing.enabled", false);
+user_pref("browser.newtabpage.activity-stream.telemetry.privatePing.enabled", false); // on by default FF148+
 
 // Crash reporter
 user_pref("breakpad.reportURL", "");
 user_pref("browser.tabs.crashReporting.sendReport", false);
 user_pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
+user_pref("browser.crashReports.onDemand", false); // [FF148+] Mozilla can request reports remotely
 
 // Normandy (remote experiments/settings)
 user_pref("app.normandy.enabled", false);
 user_pref("app.normandy.api_url", "");
+user_pref("nimbus.rollouts.enabled", false); // [FF148+] remote rollouts between updates
 
 // Captive portal detection (makes requests to Mozilla)
 user_pref("network.captive-portal-service.enabled", false);

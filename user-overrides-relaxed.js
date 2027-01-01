@@ -28,8 +28,6 @@ user_pref("network.http.referer.XOriginPolicy", 0);
 // Cookies: Some banks/payment gateways need third-party cookies for OAuth/SSO
 // 4 = reject trackers (less strict than 5)
 user_pref("network.cookie.cookieBehavior", 4);
-// Don't force third-party cookies to session-only
-user_pref("network.cookie.thirdparty.sessionOnly", false);
 // Allow cookies to persist normally
 user_pref("network.cookie.lifetimePolicy", 0);
 
@@ -68,7 +66,6 @@ user_pref("browser.sessionstore.resume_from_crash", true);
 // Don't clear cookies on shutdown (stay logged in to bank)
 user_pref("privacy.sanitize.sanitizeOnShutdown", false);
 user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
-user_pref("privacy.clearOnShutdown_v2.historyFormDataAndDownloads", false);
 // Disable page thumbnails
 user_pref("browser.pagethumbnails.capturing_disabled", true);
 // Keep some bookmark backups
@@ -84,15 +81,41 @@ user_pref("signon.autofillForms", true);
 user_pref("dom.security.https_only_mode", true);
 
 /*** SAFE BROWSING: DISABLED ***/
-// Safe Browsing requires Google connections and Arkenfox blanks the URLs.
-// Rather than restoring Google URLs, rely on uBlock Origin for protection.
-// Banking sites are trusted destinations anyway.
+// Sends data to Google and is not needed for banking sites to work.
+// Arkenfox leaves it on, so it must be turned off here. uBlock Origin's lists
+// still block many malicious sites.
+// Disable Safe Browsing - master switches
+user_pref("browser.safebrowsing.malware.enabled", false);
+user_pref("browser.safebrowsing.phishing.enabled", false);
+user_pref("browser.safebrowsing.downloads.enabled", false);
+user_pref("browser.safebrowsing.downloads.remote.enabled", false);
+user_pref("browser.safebrowsing.downloads.remote.block_potentially_unwanted", false);
+user_pref("browser.safebrowsing.downloads.remote.block_uncommon", false);
+user_pref("browser.safebrowsing.blockedURIs.enabled", false);
+// Safe Browsing - Google 
+user_pref("browser.safebrowsing.provider.google.updateURL", "");
+user_pref("browser.safebrowsing.provider.google.gethashURL", "");
+user_pref("browser.safebrowsing.provider.google.reportURL", "");
+user_pref("browser.safebrowsing.provider.google.reportPhishMistakeURL", "");
+user_pref("browser.safebrowsing.provider.google.reportMalwareMistakeURL", "");
+user_pref("browser.safebrowsing.provider.google4.updateURL", "");
+user_pref("browser.safebrowsing.provider.google4.gethashURL", "");
+user_pref("browser.safebrowsing.provider.google4.reportURL", "");
+user_pref("browser.safebrowsing.provider.google4.reportPhishMistakeURL", "");
+user_pref("browser.safebrowsing.provider.google4.reportMalwareMistakeURL", "");
+user_pref("browser.safebrowsing.provider.google4.dataSharing.enabled", false);
+user_pref("browser.safebrowsing.provider.google4.dataSharingURL", "");
+// Safe Browsing v5 [on by default FF147+]
+user_pref("browser.safebrowsing.provider.google5.enabled", false);
+user_pref("browser.safebrowsing.provider.google5.updateURL", "");
+user_pref("browser.safebrowsing.provider.google5.gethashURL", "");
+user_pref("browser.safebrowsing.realTime.enabled", false);
+user_pref("browser.safebrowsing.globalCache.enabled", false);
 
 /*** GEOLOCATION: DISABLED ***/
 // No reason to enable for banking
 user_pref("geo.enabled", false);
 user_pref("geo.provider.network.url", "");
-user_pref("geo.provider.use_gpsd", false);
 user_pref("geo.provider.use_geoclue", false);
 
 /*** PRIVACY HEADERS ***/
@@ -126,7 +149,6 @@ user_pref("media.peerconnection.enabled", true);
 user_pref("media.navigator.enabled", true);
 user_pref("media.navigator.video.enabled", true);
 user_pref("media.getusermedia.screensharing.enabled", true);
-user_pref("media.getusermedia.audiocapture.enabled", true);
 
 /*** MISC: RELAXED DEFAULTS ***/
 // Allow window manipulation (some sites use popups for 2FA)
@@ -140,9 +162,6 @@ user_pref("permissions.default.desktop-notification", 0);
 
 // Enable new Firefox Profiles UI
 user_pref("browser.profiles.enabled", true);
-// Disable passkeys (use external authenticator like 1Password instead)
-user_pref("security.webauthn.enable_softtoken", false);
-user_pref("security.webauthn.enable_android_fido2", false);
 
 // DevTools
 user_pref("devtools.debugger.force-local", true);
@@ -153,10 +172,6 @@ user_pref("devtools.selfxss.count", 100);
 user_pref("extensions.getAddons.cache.enabled", false);
 user_pref("extensions.systemAddon.update.enabled", false);
 
-// Firefox View (tab management sidebar)
-user_pref("browser.tabs.firefox-view", false);
-user_pref("browser.tabs.firefox-view-newIcon", false);
-user_pref("browser.tabs.firefox-view-next", false);
 // Built-in translation
 user_pref("browser.translations.enable", false);
 user_pref("browser.translations.automaticallyPopup", false);
@@ -170,6 +185,8 @@ user_pref("browser.ai.control.pdfjsAltText", "blocked");
 user_pref("browser.ai.control.smartTabGroups", "blocked");
 user_pref("browser.ai.control.linkPreviewKeyPoints", "blocked");
 user_pref("browser.ai.control.smartWindow", "blocked");
+user_pref("browser.ai.control.speechRecognition", "blocked"); // [FF157+]
+user_pref("browser.ai.control.generatedWidgets", "blocked"); // [FF162+]
 // AI Chatbot integration
 user_pref("browser.ml.chat.enabled", false);
 user_pref("browser.ml.chat.sidebar", false);
@@ -180,7 +197,6 @@ user_pref("browser.ml.chat.shortcuts.custom", false);
 user_pref("browser.ml.chat.shortcuts.smartwindow", false);
 user_pref("browser.ml.chat.provider", "");
 user_pref("browser.ml.chat.providers", "");
-user_pref("browser.ml.chat.providers.selection.default", "");
 user_pref("browser.ml.enable", false);
 // Link Preview key points (local ML summarization) [FF137+]
 user_pref("browser.ml.linkPreview.enabled", false);
@@ -189,7 +205,6 @@ user_pref("browser.ml.linkPreview.optin", false);
 user_pref("browser.ml.pageAssist.enabled", false);
 // Smart Window (AI browsing assistant) [FF153+]
 user_pref("browser.smartwindow.enabled", false);
-user_pref("browser.smartwindow.worldcup.enabled", false);
 // Smart Tab Groups (ML topic/grouping suggestions)
 user_pref("browser.tabs.groups.smart.enabled", false);
 user_pref("browser.tabs.groups.smart.userEnabled", false);
@@ -206,7 +221,6 @@ user_pref("identity.fxaccounts.enabled", false);
 user_pref("browser.uitour.enabled", false);
 // VPN promos
 user_pref("browser.vpn_promo.enabled", false);
-user_pref("browser.contentblocking.report.vpn.enabled", false);
 user_pref("browser.contentblocking.report.hide_vpn_banner", true);
 // Built-in Mozilla VPN / IP Protection [FF150+]
 user_pref("browser.ipProtection.enabled", false);
@@ -216,9 +230,8 @@ user_pref("browser.contentblocking.report.monitor.enabled", false);
 // Lockwise (password manager promo)
 user_pref("browser.contentblocking.report.lockwise.enabled", false);
 // Firefox Focus / mobile app promos
-user_pref("browser.promo.focus.enabled", false);
 user_pref("browser.promo.pin.enabled", false);
-user_pref("browser.promo.cookiebanners.enabled", false);
+user_pref("browser.promo.relay.enabled", false); // [FF156+]
 user_pref("browser.contentblocking.report.show_mobile_app", false);
 // Monitor / Relay / VPN upsells in the account (PXI) toolbar menu
 user_pref("identity.fxaccounts.toolbar.pxiToolbarEnabled", false);
@@ -235,7 +248,6 @@ user_pref("browser.newtabpage.activity-stream.mobileDownloadModal.variant-a", fa
 user_pref("browser.newtabpage.activity-stream.mobileDownloadModal.variant-b", false);
 user_pref("browser.newtabpage.activity-stream.mobileDownloadModal.variant-c", false);
 // Firefox Relay (email masking)
-user_pref("identity.fxaccounts.toolbar.defaultShowRelay", false);
 user_pref("signon.firefoxRelay.feature", "disabled");
 // Sponsored content on New Tab
 user_pref("browser.newtabpage.activity-stream.showSponsored", false);
@@ -245,7 +257,8 @@ user_pref("browser.topsites.contile.enabled", false);
 user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
 // Firefox Suggest (sponsored suggestions in URL bar)
 user_pref("browser.urlbar.quicksuggest.enabled", false);
-user_pref("browser.urlbar.suggest.quicksuggest.nonsponsored", false);
+user_pref("browser.urlbar.quicksuggest.online.enabled", false); // [FF144+] sends keystrokes to Mozilla
+user_pref("browser.urlbar.suggest.quicksuggest.all", false); // [FF146+] replaces .nonsponsored
 user_pref("browser.urlbar.suggest.quicksuggest.sponsored", false);
 // URL bar feature suggestions
 user_pref("browser.urlbar.addons.featureGate", false);
@@ -258,31 +271,31 @@ user_pref("browser.urlbar.yelp.featureGate", false);
 user_pref("browser.urlbar.trending.featureGate", false);
 user_pref("browser.urlbar.clipboard.featureGate", false);
 user_pref("browser.urlbar.recentsearches.featureGate", false);
+user_pref("browser.urlbar.flightStatus.featureGate", false); // [FF146+]
+user_pref("browser.urlbar.sports.featureGate", false); // [FF146+]
+user_pref("browser.urlbar.temporal.featureGate", false); // [FF160+]
 // Extension/feature recommendations (CFR)
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
 user_pref("extensions.getAddons.showPane", false);
 user_pref("extensions.htmlaboutaddons.recommendations.enabled", false);
-// What's New panel
-user_pref("browser.messaging-system.whatsNewPanel.enabled", false);
 // Onboarding/Welcome screens
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("browser.preonboarding.enabled", false);
+// "You haven't used Firefox in a while" refresh offer, shown after 60 days unused
+user_pref("browser.disableResetPrompt", true);
 user_pref("termsofuse.bypassNotification", true);
-// Default browser nagging
-user_pref("browser.defaultbrowser.notificationbar", false);
 // New Tab weather widget (Accuweather)
 user_pref("browser.newtabpage.activity-stream.showWeather", false);
 user_pref("browser.newtabpage.activity-stream.system.showWeather", false);
+// New Tab widgets [FF147+, on by default FF151+]
+user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
 // Personalized extension recommendations
 user_pref("browser.discovery.enabled", false);
-// Pocket
-user_pref("browser.pocket.enabled", false);
-user_pref("extensions.pocket.enabled", false);
+// Recommended stories on New Tab (formerly Pocket)
 user_pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
 // Homepage and new tab
 user_pref("browser.startup.homepage", "about:blank");
-user_pref("browser.newtabpage.activity-stream.enabled", false);
 // Clear distribution pinned sites (e.g. Fedora start page)
 user_pref("browser.newtabpage.pinned", "[]");
 // Default browser check
@@ -308,18 +321,20 @@ user_pref("toolkit.telemetry.enabled", false);
 user_pref("toolkit.telemetry.unified", false);
 user_pref("toolkit.telemetry.archive.enabled", false);
 user_pref("toolkit.telemetry.newProfilePing.enabled", false);
-user_pref("toolkit.telemetry.updatePing.enabled", false);
 user_pref("toolkit.telemetry.bhrPing.enabled", false);
 user_pref("toolkit.telemetry.firstShutdownPing.enabled", false);
+user_pref("browser.newtabpage.activity-stream.telemetry.privatePing.enabled", false); // on by default FF148+
 
 // Crash reporter
 user_pref("breakpad.reportURL", "");
 user_pref("browser.tabs.crashReporting.sendReport", false);
 user_pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
+user_pref("browser.crashReports.onDemand", false); // [FF148+] Mozilla can request reports remotely
 
 // Normandy (remote experiments/settings)
 user_pref("app.normandy.enabled", false);
 user_pref("app.normandy.api_url", "");
+user_pref("nimbus.rollouts.enabled", false); // [FF148+] remote rollouts between updates
 
 // Captive portal detection (makes requests to Mozilla)
 user_pref("network.captive-portal-service.enabled", false);

@@ -10,6 +10,7 @@ Privacy-hardened Firefox profiles built on [Arkenfox](https://github.com/arkenfo
 - Tracking protection (ETP Strict + query stripping)
 - Fingerprinting Protection (FPP) with additional targets
 - Safe Browsing disabled
+- Push connection, IP-based region lookup and Google DRM update check disabled
 - OCSP disabled
 - HTTPS-Only mode
 - Session restore enabled
@@ -28,6 +29,7 @@ Privacy-hardened Firefox profiles built on [Arkenfox](https://github.com/arkenfo
 - Tracking protection (Standard ETP)
 - Fingerprinting protection disabled (banks use it for fraud detection)
 - Safe Browsing disabled (relies on uBlock Origin; avoids Google connection)
+- Push connection left on (bank notifications)
 - OCSP enabled (soft-fail)
 - HTTPS-Only mode
 - Session restore enabled
@@ -45,9 +47,10 @@ Privacy-hardened Firefox profiles built on [Arkenfox](https://github.com/arkenfo
 ### Ephemeral (`user-overrides-ephemeral.js`)
 
 Based on Default profile, with these changes:
-- Tabs persist across restarts with back/forward history intact
+- Tabs persist with back/forward intact across a browser restart, crash, or computer restart
 - Cookies and site storage persist across restarts
-- Cache, browsing/download history, and form data cleared on shutdown
+- Browsing history is never recorded
+- Cache, download list, and form data cleared on shutdown
 - No favicons or thumbnails cached
 - Visited links styling disabled (fingerprinting protection)
 
@@ -95,9 +98,7 @@ Based on Default profile, with these changes:
 
 | Setting                        | Foxhole | Arkenfox | LibreWolf | Reason                                           |
 |--------------------------------|---------|----------|-----------|--------------------------------------------------|
-| `browser.pocket.enabled`       | `false` | `false`  | `false`   | Third-party service; use bookmarks instead       |
 | `identity.fxaccounts.enabled`  | `false` | `true`   | `false`   | Disable Firefox Sync; use dedicated solutions    |
-| `browser.tabs.firefox-view`    | `false` | `true`   | `false`   | Unnecessary tab sidebar; simplify UI             |
 | `browser.translations.enable`  | `false` | `true`   | `false`   | Local ML models are large; use external service  |
 | `browser.ml.chat.enabled`      | `false` | `true`   | `false`   | AI chatbot integration; unnecessary bloat        |
 

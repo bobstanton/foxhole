@@ -2,36 +2,37 @@
  * Foxhole - Ephemeral Profile
  * user-overrides-ephemeral.js
  *
- * Applied on top of the Default profile. Enables session restore while clearing
- * transient browsing data. Cookies/storage and tab state persist across restart.
+ * Applied on top of the Default profile. No browsing history is recorded,
+ * but open tabs (with back/forward) and cookies survive a browser restart.
  *
  */
 
-// Clear transient data on shutdown but preserve cookies/storage and session state
+// Never record browsing history. Do NOT clear it on shutdown instead: setting
+// clearOnShutdown_v2.browsingHistoryAndDownloads=true also discards the saved
+// tabs. Back/forward comes from the session store, so it keeps working.
+user_pref("places.history.enabled", false);
+user_pref("privacy.clearOnShutdown_v2.browsingHistoryAndDownloads", false);
+
+// Clear the rest on shutdown, but keep cookies/storage and site permissions
 user_pref("privacy.sanitize.sanitizeOnShutdown", true);
-
-// v2 prefs (FF128+)
 user_pref("privacy.clearOnShutdown_v2.cache", true);
+user_pref("privacy.clearOnShutdown_v2.downloads", true);
+user_pref("privacy.clearOnShutdown_v2.formdata", true);
 user_pref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
-user_pref("privacy.clearOnShutdown_v2.historyFormDataAndDownloads", true);
-user_pref("privacy.clearOnShutdown_v2.siteSettings", false);  // Preserve site permissions
+user_pref("privacy.clearOnShutdown_v2.siteSettings", false);
+// Skip Firefox's one-time pref migration. In a new profile it switches history
+// clearing on during the first shutdown, which loses the open tabs.
+user_pref("privacy.sanitize.clearOnShutdown.hasMigratedToNewPrefs3", true);
 
-// Legacy prefs - explicitly preserve cookies/storage and sessions
-user_pref("privacy.clearOnShutdown.cache", true);
-user_pref("privacy.clearOnShutdown.cookies", false);
-user_pref("privacy.clearOnShutdown.downloads", true);
-user_pref("privacy.clearOnShutdown.formdata", true);
-user_pref("privacy.clearOnShutdown.history", true);
-user_pref("privacy.clearOnShutdown.offlineApps", false);
-user_pref("privacy.clearOnShutdown.sessions", false);  // Keep sessions!
-user_pref("privacy.clearOnShutdown.siteSettings", false);
+// Restore tabs after a normal restart, a crash or a computer restart. Firefox
+// saves tabs every 15s, so a crash can lose the last few seconds of changes.
+user_pref("browser.startup.page", 3);
+user_pref("browser.sessionstore.resume_from_crash", true);
+user_pref("browser.sessionstore.privacy_level", 0);
 
 // Preserve per-tab back/forward history so restored tabs behave like before restart
 user_pref("browser.sessionstore.max_serialize_back", 10);
 user_pref("browser.sessionstore.max_serialize_forward", 10);
-
-// Keep history enabled - disabling breaks restored tab navigation
-user_pref("places.history.enabled", true);
 
 // No form data
 user_pref("browser.formfill.enable", false);
